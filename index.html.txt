@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дотоод Шүүрэл — Тест</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Mongolian&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --green: #10b981;
+    --red: #ef4444;
+    --yellow: #f59e0b;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #475569;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    width: 100%;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+  }
+
+  .header-title {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--accent2);
+    text-transform: uppercase;
+  }
+
+  .header-sub {
+    font-size: 0.75rem;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  /* ── TIMER ── */
+  .timer-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 16px;
+  }
+
+  .timer-icon { font-size: 1.1rem; }
+
+  #timer-display {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--accent2);
+    min-width: 70px;
+    text-align: center;
+    transition: color 0.3s;
+  }
+
+  #timer-display.warning { color: var(--yellow); }
+  #timer-display.danger  { color: var(--red); animation: pulse 1s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+  /* ── PROGRESS ── */
+  .progress-bar-wrap {
+    width: 100%;
+    height: 3px;
+    background: var(--border);
+    position: sticky;
+    top: 81px;
+    z-index: 99;
+  }
+
+  #progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── SCREEN: START ── */
+  #start-screen {
+    max-width: 520px;
+    width: 100%;
+    margin: 80px auto;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .start-icon {
+    font-size: 4rem;
+    margin-bottom: 24px;
+    display: block;
+  }
+
+  .start-title {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .start-subtitle {
+    font-size: 1rem;
+    color: var(--text2);
+    margin-bottom: 32px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+  }
+
+  .info-card .val {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .info-card .lbl {
+    font-size: 0.75rem;
+    color: var(--text2);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .legend {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 28px;
+    text-align: left;
+  }
+
+  .legend-title {
+    font-size: 0.75rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text2);
+    margin-bottom: 6px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .badge-single { background: #1e40af; color: #93c5fd; border: 1px solid #2563eb; }
+  .badge-multi  { background: #065f46; color: #6ee7b7; border: 1px solid #059669; }
+
+  /* ── BTN ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    font-family: 'IBM Plex Sans', sans-serif;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff;
+    width: 100%;
+    font-size: 1.05rem;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(59,130,246,0.35); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── SCREEN: QUIZ ── */
+  #quiz-screen {
+    display: none;
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+  }
+
+  .q-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .q-counter {
+    font-size: 0.8rem;
+    color: var(--text3);
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .q-type-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .q-type-single { background: #1e3a8a; color: #93c5fd; border: 1px solid #1d4ed8; }
+  .q-type-multi  { background: #064e3b; color: #6ee7b7; border: 1px solid #059669; }
+
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .q-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  .q-number {
+    font-size: 0.7rem;
+    color: var(--accent2);
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .q-text {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* ── OPTIONS ── */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    width: 100%;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    position: relative;
+  }
+
+  .option-btn:hover:not(.locked) {
+    border-color: var(--accent);
+    background: var(--surface2);
+    transform: translateX(3px);
+  }
+
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: rgba(59,130,246,0.08);
+  }
+
+  .option-btn.correct {
+    border-color: var(--green) !important;
+    background: rgba(16,185,129,0.1) !important;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--red) !important;
+    background: rgba(239,68,68,0.08) !important;
+  }
+
+  .option-btn.locked { cursor: default; }
+
+  .opt-indicator {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'IBM Plex Mono', monospace;
+    transition: all 0.15s;
+    color: var(--text3);
+    background: var(--surface2);
+    margin-top: 1px;
+  }
+
+  .option-btn.selected .opt-indicator {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .option-btn.correct .opt-indicator {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+  }
+
+  .option-btn.wrong .opt-indicator {
+    border-color: var(--red);
+    background: var(--red);
+    color: #fff;
+  }
+
+  .opt-text { flex: 1; }
+
+  /* ── RESULT REVEAL ── */
+  .answer-reveal {
+    display: none;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--text2);
+  }
+
+  .answer-reveal.show { display: block; }
+
+  .answer-reveal .verdict {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .verdict-correct { color: var(--green); }
+  .verdict-wrong   { color: var(--red); }
+
+  /* ── NAV ── */
+  .nav-bar {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-check {
+    background: linear-gradient(135deg, #059669, #0891b2);
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-check:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(5,150,105,0.3); }
+  .btn-check:disabled { opacity: 0.4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .btn-nav {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'IBM Plex Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-nav:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-nav:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  /* ── DOT NAV ── */
+  .dot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+
+  .dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--text3);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .dot:hover { border-color: var(--accent); color: var(--accent); }
+  .dot.current { border-color: var(--accent); background: var(--accent); color: #fff; }
+  .dot.answered-correct { border-color: var(--green); background: rgba(16,185,129,0.15); color: var(--green); }
+  .dot.answered-wrong   { border-color: var(--red); background: rgba(239,68,68,0.12); color: var(--red); }
+  .dot.answered-partial { border-color: var(--yellow); background: rgba(245,158,11,0.12); color: var(--yellow); }
+  .dot.skipped          { border-color: #475569; }
+
+  /* ── SCREEN: RESULT ── */
+  #result-screen {
+    display: none;
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    text-align: center;
+  }
+
+  .result-icon { font-size: 4rem; margin-bottom: 20px; }
+
+  .result-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .score-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) 0%, transparent 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 28px auto;
+    position: relative;
+  }
+
+  .score-inner {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--border);
+  }
+
+  .score-pct {
+    font-size: 2.2rem;
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--accent);
+  }
+
+  .score-label { font-size: 0.7rem; color: var(--text3); text-transform: uppercase; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 12px;
+  }
+
+  .stat-val {
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .stat-lbl {
+    font-size: 0.72rem;
+    color: var(--text2);
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .stat-correct .stat-val { color: var(--green); }
+  .stat-wrong   .stat-val { color: var(--red); }
+  .stat-skipped .stat-val { color: var(--text3); }
+
+  .review-btn {
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .restart-btn { margin-top: 10px; width: 100%; }
+
+  /* ── REVIEW MODE ── */
+  .review-answer-box {
+    background: rgba(16,185,129,0.08);
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    color: var(--green);
+    margin-bottom: 20px;
+  }
+
+  /* ── MISC ── */
+  .sep { height: 1px; background: var(--border); margin: 20px 0; }
+
+  .fade-in {
+    animation: fadeIn 0.3s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .info-grid  { grid-template-columns: 1fr 1fr; }
+    .header { padding: 14px 16px; }
+    .header-title { font-size: 0.85rem; }
+    #timer-display { font-size: 1.2rem; }
+    .q-card { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header" id="main-header">
+  <div>
+    <div class="header-title">Дотоод Шүүрэл</div>
+    <div class="header-sub">Эмгэг Физиологи · Шалгалт</div>
+  </div>
+  <div class="timer-wrap" id="timer-wrap" style="display:none">
+    <span class="timer-icon">⏱</span>
+    <div id="timer-display">50:00</div>
+  </div>
+</div>
+
+<div class="progress-bar-wrap" id="progress-wrap" style="display:none">
+  <div id="progress-bar"></div>
+</div>
+
+<!-- START SCREEN -->
+<div id="start-screen">
+  <span class="start-icon">🧬</span>
+  <div class="start-title">Тестийн Шалгалт</div>
+  <div class="start-subtitle">Дотоод шүүрэл — Эмгэг физиологи</div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="val">50</div>
+      <div class="lbl">Нийт асуулт</div>
+    </div>
+    <div class="info-card">
+      <div class="val">50</div>
+      <div class="lbl">Минут</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-title">Асуултын төрөл</div>
+    <div class="legend-row">
+      <span class="badge badge-single">○</span>
+      <span>Нэг хариулттай — зөвхөн нэг сонголт хийнэ (A–E)</span>
+    </div>
+    <div class="legend-row">
+      <span class="badge badge-multi">☑</span>
+      <span>Олон хариулттай — A=1,2,3 / B=1,3 / C=2,4 / D=4 / E=1,2,3,4,5 гэсэн хослолуудаас нэгийг сонгоно</span>
+    </div>
+    <div class="legend-row" style="margin-top:10px; color: var(--text3); font-size:0.8rem;">
+      ⚡ Асуултуудын дараалал санамсаргүйгээр тодорхойлогдоно
+    </div>
+  </div>
+
+  <button class="btn btn-primary" onclick="startQuiz()">
+    ▶ Шалгалт эхлэх
+  </button>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen">
+  <div class="dot-nav" id="dot-nav"></div>
+
+  <div class="q-meta">
+    <span class="q-counter" id="q-counter">1 / 50</span>
+    <span class="q-type-badge" id="q-type-badge"></span>
+  </div>
+
+  <div class="q-card fade-in" id="q-card">
+    <div class="q-number" id="q-number"></div>
+    <div class="q-text" id="q-text"></div>
+  </div>
+
+  <div class="options-list" id="options-list"></div>
+
+  <div class="answer-reveal" id="answer-reveal">
+    <div class="verdict" id="verdict-text"></div>
+    <div id="reveal-detail"></div>
+  </div>
+
+  <div class="nav-bar">
+    <button class="btn-nav" id="btn-prev" onclick="navigate(-1)">← Өмнөх</button>
+    <button class="btn-check" id="btn-check" onclick="checkAnswer()">Шалгах</button>
+    <button class="btn-nav" id="btn-next" onclick="navigate(1)">Дараах →</button>
+  </div>
+
+  <div class="sep"></div>
+
+  <div style="text-align:center">
+    <button class="btn btn-outline" onclick="finishQuiz()">✓ Дуусгах</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="result-screen">
+  <div class="result-icon" id="result-icon">🏆</div>
+  <div class="result-title" id="result-title">Шалгалт дууслаа</div>
+
+  <div class="score-circle" id="score-circle">
+    <div class="score-inner">
+      <div class="score-pct" id="score-pct">0%</div>
+      <div class="score-label">Оноо</div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card stat-correct">
+      <div class="stat-val" id="stat-correct">0</div>
+      <div class="stat-lbl">Зөв</div>
+    </div>
+    <div class="stat-card stat-wrong">
+      <div class="stat-val" id="stat-wrong">0</div>
+      <div class="stat-lbl">Буруу</div>
+    </div>
+    <div class="stat-card stat-skipped">
+      <div class="stat-val" id="stat-skipped">0</div>
+      <div class="stat-lbl">Орхисон</div>
+    </div>
+  </div>
+
+  <button class="btn btn-primary review-btn" onclick="reviewQuiz()">📋 Хариултуудыг харах</button>
+  <button class="btn btn-outline restart-btn" onclick="restartQuiz()">↺ Дахин эхлэх</button>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+//  DATA  — 50 questions parsed from the document
+// ══════════════════════════════════════════════════════
+const RAW_QUESTIONS = [
+  {
+    id: 1, type: 'single',
+    text: 'Тиреоидын хамгийн түгээмэл хавдар аль нь вэ?',
+    options: [
+      'Thyroid lymphoma',
+      'Medullary thyroid carcinoma',
+      'Papillary thyroid carcinoma',
+      'Anaplastic thyroid carcinoma',
+      'Follicular thyroid carcinoma'
+    ],
+    answer: 'C'
+  },
+  {
+    id: 2, type: 'multi',
+    text: 'Бамбай булчирхайн үйл ажиллагааны хэт ихсэлтийн үед бодисын солилцооны талаас гарах өөрчлөлт?',
+    options: ['Гипогликеми', 'Уургийн задрал эрчимжих', 'Уургийн нийлэгжилт эрчимжих', 'Үндсэн солилцооны эрчим ихсэх', 'Гиперхолестеринеми'],
+    answer: 'C'
+  },
+  {
+    id: 3, type: 'multi',
+    text: 'Гипопитуитаризмын үед оношилгооны зорилгоор үйл ажиллагааны сэдээгч сорил хийдэг. Сорилыг ямар даавраас хийдэг вэ?',
+    options: ['Глюкагон', 'Тироксин', 'Эстроген', 'Инсулин', 'Соматостатин'],
+    answer: 'D'
+  },
+  {
+    id: 4, type: 'multi',
+    text: 'Parhon\'s syndrome-н үед?',
+    options: ['АДГ-н шүүрэл багасна', 'Дигипроэпиандростероны шүүрэл ихэснэ', 'Инсулины шүүрэл багасна', 'АДГ-н шүүрэл ихэснэ', 'Эстрогены шүүрэл ихэснэ'],
+    answer: 'D'
+  },
+  {
+    id: 5, type: 'multi',
+    text: 'Гиперкортизицмын үед артерийн даралт ихсэх эмгэг жамын механизм?',
+    options: ['Катехоламины шүүрэл ихсэх', 'РААС-н үйл ажиллагаа дарангуйлагдах', 'Симпатикеадреналины тогтолцоо идэвхжих', 'Бие махбодид натри ихээр хуримтлагдаж, эргэлдэх', 'Судасны тонус ихсэх'],
+    answer: 'D'
+  },
+  {
+    id: 6, type: 'multi',
+    text: 'Гонадотропины дутагдлаас үүсэх эмгэг?',
+    options: ['Евхуноидизм', 'Инфалтализм', 'Өнчин тархины гаралтай таргалалт', 'Адепозогениталь хам шинж', 'Гирсутизм'],
+    answer: 'B'
+  },
+  {
+    id: 7, type: 'multi',
+    text: 'Аддисоны хам шинжтэй өвчтөнд кома үүсэх эмгэг жамын механизм?',
+    options: ['Глюкокортикоидын зүрхэнд үзүүлэх пермиссив үйлчлэлийн эрчим буурах', 'Цусанд минералкортикоидын үйлчлэлийн идэвх буурах', 'Глюконеогенезын процессын эрчим буурснаас гипогликеми үүсэх', 'Эс завсрын шингэнд минералкортикоидын үйлчлэлийн идэвх ихсэх', 'Глюкокортикоидын судсанд үзүүлэх пермиссив үйлчлэлийн эрчим ихсэх'],
+    answer: 'A'
+  },
+  {
+    id: 8, type: 'multi',
+    text: 'Вирилизмийн хам шинж ямар насанд үүсдэг вэ?',
+    options: ['Нярай хүүхдэд', '3-10 насны хүүхдэд', 'Бэлгийн бойжлийн үед', 'Насанд хүрэгчдэд', 'Хижээл насанд'],
+    answer: 'E'
+  },
+  {
+    id: 9, type: 'multi',
+    text: 'Чихрийн шижингийн кардиоваскуляр невропати ямар шинжээр илэрдэг вэ?',
+    options: ['Тайван үеийн синусын тахикарди', 'Өвдөлтгүй миокардын шигдээс', 'Байршлаас хамааралт артерийн даралт багасалт', 'Гэнэтийн үхэл', 'Ачааллын үеийн брадикарди'],
+    answer: 'B'
+  },
+  {
+    id: 10, type: 'multi',
+    text: 'Адреногенатиль хам шинжтэй өвчтөнд преднизолон өгөхөд ямар өөрчлөлт гарах вэ?',
+    options: ['Кортикотропины шүүрэл багасна', 'Андрогени шүүрэл багасна', 'Фоллитропины шүүрэл багасна', 'Эстрогены шүүрэл ихэснэ', 'Пролактины шүүрлийн ялгаралт багасна'],
+    answer: 'B'
+  },
+  {
+    id: 11, type: 'single',
+    text: 'Гипоталамусын вентромедиал бөөмөөс үүсэж, түүнийг сонгомлоор гэмтээж устгасан эмгэг хамгийн магадлалтайгаар юунд хүргэх вэ?',
+    options: ['Хоолны дуршил буурах', 'Хоолны дуршил ихсэх', 'Шээх нь ихсэх', 'Нүдний гаднах булчингууд саажих', 'Харааны талбай хонгил хэлбэртэй болох'],
+    answer: 'B'
+  },
+  {
+    id: 12, type: 'single',
+    text: 'Graves-ийн өвчний үед эмнэлзүйд ямар шинжүүдээр илэрдэг вэ?',
+    options: ['Төвийн таргалалт, "сар хэлбэрийн" нүүр, хэвлийн стрия', 'Гипертиреоз, экзофтальм, шилбэний урд хэсгийн микседем', 'Полиури, полидипси, гипонатриеми', 'Полиури, полидипси, полифаги', 'Даамжрах унтамхай байдал, хүйтэнд тэсвэргүй болох, микседем'],
+    answer: 'B'
+  },
+  {
+    id: 13, type: 'single',
+    text: 'Дараах шинжүүдээс аль нь гиперкальциемиэс илүү гипокальциемид онцлог вэ?',
+    options: ['Шээсэнд кальцийн чулуу үүсэх', 'Метастатик шохойжилт', 'Пептик шарх', 'Сэтгэцийн өөрчлөлт', 'Тетани'],
+    answer: 'E'
+  },
+  {
+    id: 14, type: 'single',
+    text: '52 настай эмэгтэй дотор муухайрах, ядрах, булчин сулрах, зүүн хажуугаар үе үе өвдөх шинжтэй иржээ. Ийлдэсний кальци ихэссэн, фосфор буурсан, паратгормон ихэссэн боловч паратгормонтой төстэй пептид хэвийн. Шээсэн дэх кальци ихэссэн, микрогематури илэрчээ. Хамгийн магадлалтай шалтгаан?',
+    options: ['Анхдагч гиперпаратиреоз', 'Анхдагч гипопаратиреоз', 'Псевдогипопаратиреоз', 'Хоёрдогч гиперпаратиреоз', 'Хоёрдогч гипопаратиреоз'],
+    answer: 'A'
+  },
+  {
+    id: 15, type: 'single',
+    text: 'Ийлдэсний кортизол хэт ихсэхэд үүсэх эмнэлзүйн нөлөөг юу гэж нэрлэдэг вэ?',
+    options: ['Addison-ийн өвчин', 'Bartter-ийн хам шинж', 'Conn-ийн хам шинж', 'Cushing-ийн хам шинж', 'Schmidt-ийн хам шинж'],
+    answer: 'D'
+  },
+  {
+    id: 16, type: 'single',
+    text: '35 настай эрэгтэй хүзүүний масс, ийлдэсний кальци 11.8 mg/dL, цусны даралт үе үе ихэснэ. Бамбай булчирхайн medullary carcinoma, феохромоцитома, паратироид гиперплази илэрчээ. Хамгийн магадлалтай онош?',
+    options: ['MEN type 1', 'MEN type 2A', 'MEN type 2B', 'Polyglandular syndrome type I', 'Polyglandular syndrome type II'],
+    answer: 'B'
+  },
+  {
+    id: 17, type: 'single',
+    text: 'Хэвийн тимус буюу сэрээ булчирхайд байдаг ямар төрлийн эсээс тимома үүсдэг вэ?',
+    options: ['Эпителийн эс', 'Лимфоцит', 'Миоид эс', 'Нейроэндокрин эс', 'Тимоцит'],
+    answer: 'A'
+  },
+  {
+    id: 18, type: 'single',
+    text: 'Сүүлийн үед өвдөөгүй өвчтөнд чөлөөт T4 хэвийн, харин TSH ихэссэн. Давтан шинжилгээгээр батлагдсан. Хамгийн магадлалтай тайлбар?',
+    options: ['Гипертиреоз', 'Бамбай булчирхайн бус өвчин / эутиреоид байдал', 'Эстроген эмчилгээ', 'Субклиник гипотиреоз', 'Гэр бүлийн эутиреоид дисальбуминемийн гипертироксинеми'],
+    answer: 'D'
+  },
+  {
+    id: 19, type: 'single',
+    text: 'TSH багассан, харин T3 ихэссэн өвчтөнд хамгийн магадлалтай онош аль нь вэ?',
+    options: ['Гипертиреоз', 'Бамбай булчирхайн бус өвчин / эутиреоид байдал', 'Эстроген эмчилгээ', 'Субклиник гипотиреоз', 'Гэр бүлийн эутиреоид дисальбуминемийн гипертироксинеми'],
+    answer: 'A'
+  },
+  {
+    id: 20, type: 'single',
+    text: '30 настай эмэгтэйд тиреотоксикоз. Бамбай тархмал томорсон. Сканд шингээлт жигд, хувь ихэссэн. Хамгийн тохирох онош?',
+    options: ['Грейвсийн өвчин', 'Субакут тиреоидит', 'Токсик олон зангилаат бахлуур', 'Хашимотогийн тиреоидит', 'Токсик аденом'],
+    answer: 'A'
+  },
+  {
+    id: 21, type: 'single',
+    text: '45 настай эрэгтэй духны яс товгоррох, хамар, хэл, эрүү томрох шинжтэй. Алга зузаан, хуруунууд хүрз хэлбэртэй. Оношийг тогтоох хамгийн сайн скрининг шинжилгээ?',
+    options: ['Санамсаргүй үеийн өсөлтийн даавар', 'Инсулин төст өсөлтийн хүчин зүйл-1 (IGF-1)', 'TSH', 'Пролактин', 'Өлөн үеийн цусны сахар'],
+    answer: 'B'
+  },
+  {
+    id: 22, type: 'multi',
+    text: 'Гипоэстрогенеми үүсэх шалтгаан:',
+    options: ['Бөөрний дээд булчирхайн холтослог давхаргын үйл ажиллагааны дутагдал', 'Гипопитуитаризм', 'Төмсөгний хавдар', 'Өндгөвчний хавдар', 'Өндгөвчний дутуу хөгжил'],
+    answer: 'C'
+  },
+  {
+    id: 23, type: 'multi',
+    text: 'Люлиберины шүүрлийн ялгаралт ихсэхэд гарах өөрчлөлтийг олж заана уу?',
+    options: ['Бөөрний дээд булчирхайгаас ялгарах андрогены шүүрэл ихсэнэ', 'Өөхөн эдэд эстроген ихээр үүснэ', 'Жирэмсний эхэн үед', 'Өндгөвчнөөс ялгарах андрогены шүүрэл багасна', 'Турна'],
+    answer: 'A'
+  },
+  {
+    id: 24, type: 'multi',
+    text: 'Өвчтөн Д. 32 настай. Цусанд тестостероны түвшин буурсан. Ямар шинж тэмдэг илэрч болох вэ?',
+    options: ['Биеийн галбир өөрчлөгдөнө', 'Үргүйдэл үүснэ', 'Дуу шингэн нарийн болно', 'Бэлгийн дур хүсэл буурна', 'Араг ясны харьцаа буурна'],
+    answer: 'C'
+  },
+  {
+    id: 25, type: 'multi',
+    text: 'Эстрогены шүүрэл багасахад умайд гарах өөрчлөлт:',
+    options: ['Умай хэмжээгээрээ багасна', 'Умайн булчингийн давхарга хатингаршина', 'Эндометрийн нөхөн төлжих үйл явц удааширна', 'Умайн цусан хангамж ихэснэ', 'Дээрх бүгд'],
+    answer: 'A'
+  },
+  {
+    id: 26, type: 'multi',
+    text: 'Менотоксины шүүрэл ямар үед ихсэх вэ?',
+    options: ['Фолликулын үе шатанд', 'Шар биеийн үе шатанд', 'Өндгөн эс гадагшлах үед', 'Биений юм ирж байх үед', 'Хөхүүл үед'],
+    answer: 'D'
+  },
+  {
+    id: 27, type: 'single',
+    text: 'Жирэмсэн эмэгтэйчүүдэд чихрийн шижингийн урьдал байдал үүсэх шалтгаан, механизм:',
+    options: ['Ургийн өсөлтийг хангах зорилгоор соматотропины шүүрэл ихсэх', 'Ихэс инсулиназа ферментийн өндөр идэвхтэй болох', 'Транскортин уураг глюкокортикоидтой холбогдох нь эрчимжих', 'Уургийн нийлэгжилтийг эрчимжүүлэх зорилгоор инсулины шүүрэл ихсэх', 'Дээрх бүгд'],
+    answer: 'E'
+  },
+  {
+    id: 28, type: 'multi',
+    text: 'Гипотрийодтиронинеми үүсэх шалтгаан:',
+    options: ['Гипотиреоз', 'Салицилат удаан хугацаагаар ууж хэрэглэх', 'Дексаметазон удаан хугацаагаар ууж хэрэглэх', 'Т3-токсизоз', 'Гипертиреоз'],
+    answer: 'A'
+  },
+  {
+    id: 29, type: 'multi',
+    text: 'Тиреотропины шүүрэл багасахад бамбай булчирхайд гарах өөрчлөлтийг заа:',
+    options: ['Фолликулын хэлбэржилт алдагдана', 'Йодын тээвэрлэлт удааширна', 'Шүүрлийн цэврүүний үүсэлт удааширна', 'Фолликулын хөндийд йоджсон тирозины агууламж ихэснэ', 'цАМФ-ын концентраци ихэснэ'],
+    answer: 'A'
+  },
+  {
+    id: 30, type: 'multi',
+    text: 'Бамбайн дайвар булчирхайн үйл ажиллагаа хоёрдогчоор ихсэх шалтгаан:',
+    options: ['Хоол хүнсэнд кальци дутагдах', 'Жирэмсэн ба хөхүүл үед биеэс кальци ихээр алдах', 'Суулгах үед кальци алдах', 'Авитаминоз D', 'Бөөрний үйл ажиллагаа анхдагчаар хямрах'],
+    answer: 'E'
+  },
+  {
+    id: 31, type: 'multi',
+    text: 'Гипотрийодтиронинеми үүсэх шалтгаан (2):',
+    options: ['Гипотиреоз', 'Салицилат удаан хугацаагаар ууж хэрэглэх', 'Дексаметазон удаан хугацаагаар ууж хэрэглэх', 'Т3-токсизоз', 'Гипертиреоз'],
+    answer: 'A'
+  },
+  {
+    id: 32, type: 'multi',
+    text: 'Тиреотропины шүүрэл багасахад бамбай булчирхайд гарах өөрчлөлтийг заа (2):',
+    options: ['Фолликулын хэлбэржилт алдагдана', 'Йодын тээвэрлэлт удааширна', 'Шүүрлийн цэврүүний үүсэлт удааширна', 'Фолликулын хөндийд йоджсон тирозины агууламж ихэснэ', 'цАМФ-ын концентраци ихэснэ'],
+    answer: 'A'
+  },
+  {
+    id: 33, type: 'multi',
+    text: 'Бамбайн дайвар булчирхайн үйл ажиллагаа хоёрдогчоор ихсэх шалтгаан (2):',
+    options: ['Хоол хүнсэнд кальци дутагдах', 'Жирэмсэн ба хөхүүл үед биеэс кальци ихээр алдах', 'Суулгах үед кальци алдах', 'Авитаминоз D', 'Бөөрний үйл ажиллагаа анхдагчаар хямрах'],
+    answer: 'E'
+  },
+  {
+    id: 34, type: 'multi',
+    text: 'Гиперпаратиреозын үед:',
+    options: ['Остеокласт эсийн үйл ажиллагаа эрчимжиж, остеобласын үйл ажиллагаа дарангуйлагдах', 'Бөөрний сувганцарт фосфатын эргэн шимэгдэлт буурч фосфатури болно', 'Бөөрөнд витамин D3-ын идэвхтэй хэлбэр их хэмжээгээр үүснэ', 'Ходоод, гэдэсний замаар шимэгдэх кольцийн хэмжээ багасна', 'Нойр булчирхай, ходоодноос ялгарах шүүрлийн хэмжээ багасна'],
+    answer: 'A'
+  },
+  {
+    id: 35, type: 'multi',
+    text: 'Цусанд агуулагдах кальци, фосфорын хэмжээнд шууд бус замаар нөлөөлдөг даавруудыг нэрлэ:',
+    options: ['Соматотропин', 'Остеокальцин', 'Бэлгийн даавар', 'Тиреоид даавар', 'Глюкагон'],
+    answer: 'E'
+  },
+  {
+    id: 36, type: 'multi',
+    text: 'Бамбайн дайвар булчирхайн үйл ажиллагааны дутагдлын үед:',
+    options: ['Мэдрэлийн-булчингийн цочромтгой байдал ихэснэ', 'Тэжээлийн хямрал үүснэ', 'Вегетатив мэдрэлийн тогтолцооны ерөнхий урвалж чанар ихэснэ', 'Электролитын тэнцвэрт байдал алдагдана', 'Эсийн мембраны нэвчимхий чанар ихэснэ'],
+    answer: 'E'
+  },
+  {
+    id: 37, type: 'multi',
+    text: 'Биед фосфатын тархалт эрчимжих шалтгаан:',
+    options: ['Гликолизын процесс эрчимжих', 'Амьсгалын гаралтай шүлтшил', 'Адреналины агууламж ихсэх', 'Үжил', 'Амьсгалын гаралтай хүчилшил'],
+    answer: 'B'
+  },
+  {
+    id: 38, type: 'multi',
+    text: 'Гипофосфатемийн үед илрэх шинжийг заана уу:',
+    options: ['Захын гаралтай невропати', 'Цус задралын цус багадалт', 'Ясны эрдэсжих үйл явц хямрах', 'Араг ясны булчингийн хурц үжил', 'Зүрхний дутагдал'],
+    answer: 'E'
+  },
+  {
+    id: 39, type: 'multi',
+    text: 'Гипопаратиреозын үед:',
+    options: ['Кальцийн сөрөг, фосфорын эерэг баланс үүснэ', 'Эсийн мембраны нэвчимхий чанар хямарна', 'Натри/калийн тэнцвэрт харьцаа алдагдана', 'Кальцийн эерэг, фосфорын сөрөг баланс үүснэ', 'Мэдрэл-булчингийн эсийн сэрэх чадвар буурна'],
+    answer: 'A'
+  },
+  {
+    id: 40, type: 'multi',
+    text: 'Гиперпаратиреозын үед шээсний шинжилгээнд гарах өөрчлөлт:',
+    options: ['Изогипостенури', 'Фосфатури', 'Оксипролинури', 'Миерогематури', 'Шээсний орчин хүчиллэг болох'],
+    answer: 'B'
+  },
+  {
+    id: 41, type: 'single',
+    text: 'Өвчтөн Н, 37 настай. Шүлтлэг фосфатазын хэмжээ хэвийн, кальцийн агууламж буурсан, фосфатын агууламж ихэссэн. Таны тавих онош?',
+    options: ['Гиповитаминоз D', 'Гипервитаминоз D', 'Гиперпаратиреоз', 'Гипопаратиреоз'],
+    answer: 'D'
+  },
+  {
+    id: 42, type: 'multi',
+    text: 'Гипопаратиреозын далд хэлбэрийг илрүүлэхэд ашигладаг сорилыг заа:',
+    options: ['Вейсийн шинж', 'Эрбийн шинж', 'Гофманы шинж', 'Эллисоны шинж', 'Хоффманы шинж'],
+    answer: 'A'
+  },
+  {
+    id: 43, type: 'multi',
+    text: 'Адреногениталь хам шинжийн үед цусанд ямар үзүүлэлтүүдийг тодорхойлж үнэлгээ өгөх шаардлагатай?',
+    options: ['Хлорын агууламж', 'Калийн агууламж', 'Натрийн агууламж', 'Глюкозын агууламж', 'Азотын агууламж'],
+    answer: 'B'
+  },
+  {
+    id: 44, type: 'multi',
+    text: 'Уотерхаус-Фридериксены хам шинж үүсэх шалтгаан:',
+    options: ['Сүрьеэгийн халдвар', 'Үжил', 'Аутоиммуны процесс', 'Цусан хангамжийн дутагдал', 'Цочмог халдвар'],
+    answer: 'C'
+  },
+  {
+    id: 45, type: 'multi',
+    text: 'Бөөрний дээд булчирхайн холтослог давхаргын үйл ажиллагааны архаг дутагдлын үед булчингийн сулрал үүсэх механизм:',
+    options: ['Шээсээр натри их хэмжээгээр алдах', 'Симпатик мэдрэлийн тонус багасах', 'Булчингийн эдэд уургийн задрал ихсэх', 'Андростендион дааврын дутагдал', 'β-липотропин дааврын дутагдал'],
+    answer: 'B'
+  },
+  {
+    id: 46, type: 'multi',
+    text: 'Коннын хам шинжийн үед:',
+    options: ['Гиповолеми болно', 'Булчингийн сулрал үүснэ', 'Олигури болно', 'Алкалоз үүснэ', 'Артерийн даралт багасна'],
+    answer: 'C'
+  },
+  {
+    id: 47, type: 'multi',
+    text: 'Гипопаратиреозын далд хэлбэрийг илрүүлэхэд ашигладаг сорилыг заа (2):',
+    options: ['Хоффманы шинж', 'Эрбийн шинж', 'Гофманы шинж', 'Эллисоны шинж', 'Вейсийн шинж'],
+    answer: 'A'
+  },
+  {
+    id: 48, type: 'multi',
+    text: 'Чихрийн шижингийн үед усгүйжилт гүнзгийрэх эмгэг жамын механизм:',
+    options: ['Сорбитол илүүдлээр үүсч хуримтлагдах', 'Гликозамингликаны үүсэлт эрс ихсэх', 'Энергийн дутагдал үүсэх', 'Глюкуроны хүчлийн агууламж ихсэх', 'Мочевины шүүлт давшингуйгаар нэмэгдэх'],
+    answer: 'E'
+  },
+  {
+    id: 49, type: 'single',
+    text: 'Жирэмсэн эмэгтэйчүүдэд чихрийн шижингийн урьдал байдал үүсэх шалтгаан, механизм (2):',
+    options: ['Ургийн өсөлтийг хангах зорилгоор соматотропины шүүрэл ихсэх', 'Ихэсийн сулиназа ферментийн өндөр идэвхтэй болох', 'Транскортин уураг глюкокортикоидтой холбогдох нь эрчимжих', 'Уургийн нийлэгжилтийг эрчимжүүлэх зорилгоор инсулины шүүрэл ихсэх', 'Дээрхи бүгд'],
+    answer: 'E'
+  },
+  {
+    id: 50, type: 'multi',
+    text: 'Харьцангуй гипоинсулинизм үүсгэдэг эмийн бэлдмэлүүдийг нэрлэ:',
+    options: ['Парацетамол', 'Аспирин', 'Фуросемид', 'Клофенин', 'Пропранолол'],
+    answer: 'E'
+  }
+];
+
+// Multi-answer key mapping
+const MULTI_MAP = {
+  A: [0],          // 1
+  B: [0,2],        // 1,3
+  C: [1,3],        // 2,4
+  D: [3],          // 4
+  E: [0,1,2,3,4]   // 1,2,3,4,5
+};
+
+const OPTION_LABELS = ['A','B','C','D','E'];
+
+// ── State ──
+let questions = [];
+let currentIdx = 0;
+let userAnswers = {}; // { idx: answer (letter for single, letter for multi) }
+let checked = {};     // { idx: true }
+let timerInterval = null;
+let secondsLeft = 50 * 60;
+let quizStarted = false;
+let reviewMode = false;
+
+// ── Fisher-Yates shuffle ──
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  questions = shuffle(RAW_QUESTIONS);
+  currentIdx = 0;
+  userAnswers = {};
+  checked = {};
+  secondsLeft = 50 * 60;
+  reviewMode = false;
+
+  document.getElementById('start-screen').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  document.getElementById('timer-wrap').style.display = 'flex';
+  document.getElementById('progress-wrap').style.display = 'block';
+
+  buildDotNav();
+  renderQuestion();
+  startTimer();
+}
+
+function startTimer() {
+  clearInterval(timerInterval);
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimerDisplay();
+    if (secondsLeft <= 0) {
+      clearInterval(timerInterval);
+      finishQuiz();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(secondsLeft / 60);
+  const s = secondsLeft % 60;
+  const el = document.getElementById('timer-display');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = '';
+  if (secondsLeft <= 300) el.classList.add('danger');
+  else if (secondsLeft <= 600) el.classList.add('warning');
+}
+
+function buildDotNav() {
+  const nav = document.getElementById('dot-nav');
+  nav.innerHTML = '';
+  questions.forEach((q, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === currentIdx ? ' current' : '');
+    d.textContent = i + 1;
+    d.onclick = () => { currentIdx = i; renderQuestion(); };
+    nav.appendChild(d);
+  });
+}
+
+function updateDotNav() {
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((d, i) => {
+    d.className = 'dot';
+    if (i === currentIdx) d.classList.add('current');
+    if (checked[i]) {
+      const q = questions[i];
+      const ua = userAnswers[i];
+      if (ua === undefined) {
+        d.classList.add('skipped');
+      } else if (isCorrect(q, ua)) {
+        d.classList.add('answered-correct');
+      } else {
+        d.classList.add('answered-wrong');
+      }
+    }
+  });
+}
+
+function isCorrect(q, ua) {
+  return ua === q.answer;
+}
+
+function renderQuestion() {
+  const q = questions[currentIdx];
+  const total = questions.length;
+
+  document.getElementById('q-counter').textContent = `${currentIdx + 1} / ${total}`;
+  document.getElementById('q-number').textContent = `Асуулт #${currentIdx + 1}`;
+  document.getElementById('q-text').textContent = q.text;
+
+  const badge = document.getElementById('q-type-badge');
+  if (q.type === 'single') {
+    badge.textContent = 'Нэг хариулт';
+    badge.className = 'q-type-badge q-type-single';
+  } else {
+    badge.textContent = 'Олон хариулт';
+    badge.className = 'q-type-badge q-type-multi';
+  }
+
+  // Progress
+  const done = Object.keys(checked).length;
+  document.getElementById('progress-bar').style.width = `${(done / total) * 100}%`;
+
+  const isChecked = checked[currentIdx];
+  const ua = userAnswers[currentIdx];
+
+  // Options
+  const list = document.getElementById('options-list');
+  list.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const letter = OPTION_LABELS[i];
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+
+    let selected = false;
+    if (q.type === 'single') {
+      selected = ua === letter;
+    } else {
+      // For multi-type, user selects A/B/C/D/E (the combination key)
+      selected = ua === letter;
+    }
+
+    if (selected) btn.classList.add('selected');
+    if (isChecked) {
+      btn.classList.add('locked');
+      const correctLetters = q.type === 'multi'
+        ? (MULTI_MAP[q.answer] || [])
+        : [OPTION_LABELS.indexOf(q.answer)];
+
+      if (q.type === 'single') {
+        if (i === OPTION_LABELS.indexOf(q.answer)) btn.classList.add('correct');
+        else if (selected) btn.classList.add('wrong');
+      } else {
+        // highlight selected choice row — for multi, just show which key was correct
+        // We show all options; just mark the answer-key row green
+        // The user picks a key (A-E), we highlight the correct key's option text
+        if (letter === q.answer) btn.classList.add('correct');
+        else if (letter === ua) btn.classList.add('wrong');
+      }
+    }
+
+    if (!isChecked) {
+      btn.onclick = () => selectOption(letter);
+    }
+
+    btn.innerHTML = `
+      <div class="opt-indicator">${letter}</div>
+      <div class="opt-text">${opt}</div>
+    `;
+    list.appendChild(btn);
+  });
+
+  // For multi-type, show combination guide BELOW options
+  if (q.type === 'multi' && !isChecked) {
+    const guide = document.createElement('div');
+    guide.style.cssText = 'font-size:0.78rem;color:var(--text3);text-align:center;padding:8px 0;';
+    guide.innerHTML = '☑ Хослолын хариулт: <strong style="color:var(--text2)">A=1,2,3 &nbsp; B=1,3 &nbsp; C=2,4 &nbsp; D=4 &nbsp; E=1,2,3,4,5</strong>';
+    list.appendChild(guide);
+  }
+
+  // Reveal
+  const rev = document.getElementById('answer-reveal');
+  const verdict = document.getElementById('verdict-text');
+  const detail = document.getElementById('reveal-detail');
+
+  if (isChecked) {
+    rev.classList.add('show');
+    const correct = isCorrect(q, ua);
+    if (ua === undefined) {
+      verdict.className = 'verdict verdict-wrong';
+      verdict.textContent = '⚠ Хариулт сонгоогүй';
+      detail.textContent = `Зөв хариулт: ${q.answer}`;
+    } else if (correct) {
+      verdict.className = 'verdict verdict-correct';
+      verdict.textContent = '✓ Зөв хариулт!';
+      detail.textContent = '';
+    } else {
+      verdict.className = 'verdict verdict-wrong';
+      verdict.textContent = '✗ Буруу хариулт';
+      detail.textContent = `Зөв хариулт: ${q.answer}`;
+    }
+  } else {
+    rev.classList.remove('show');
+  }
+
+  // Buttons
+  document.getElementById('btn-prev').disabled = currentIdx === 0;
+  document.getElementById('btn-next').disabled = currentIdx === total - 1;
+  const checkBtn = document.getElementById('btn-check');
+  if (isChecked) {
+    checkBtn.textContent = '✓ Шалгасан';
+    checkBtn.disabled = true;
+  } else {
+    checkBtn.textContent = 'Шалгах';
+    checkBtn.disabled = false;
+  }
+
+  updateDotNav();
+}
+
+function selectOption(letter) {
+  if (checked[currentIdx]) return;
+  userAnswers[currentIdx] = letter;
+  renderQuestion();
+}
+
+function checkAnswer() {
+  checked[currentIdx] = true;
+  renderQuestion();
+  // Auto-advance after 1.5s
+  setTimeout(() => {
+    if (currentIdx < questions.length - 1) navigate(1);
+  }, 1600);
+}
+
+function navigate(dir) {
+  currentIdx += dir;
+  currentIdx = Math.max(0, Math.min(currentIdx, questions.length - 1));
+  renderQuestion();
+}
+
+function finishQuiz() {
+  clearInterval(timerInterval);
+  // Auto-check unchecked
+  questions.forEach((q, i) => { if (!checked[i]) checked[i] = true; });
+
+  let correct = 0, wrong = 0, skipped = 0;
+  questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    if (ua === undefined) skipped++;
+    else if (isCorrect(q, ua)) correct++;
+    else wrong++;
+  });
+
+  const pct = Math.round((correct / questions.length) * 100);
+
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('timer-wrap').style.display = 'none';
+  document.getElementById('progress-wrap').style.display = 'none';
+  document.getElementById('result-screen').style.display = 'block';
+
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+  document.getElementById('stat-skipped').textContent = skipped;
+  document.getElementById('score-pct').textContent = pct + '%';
+
+  const deg = (pct / 100) * 360;
+  document.getElementById('score-circle').style.background =
+    `conic-gradient(var(--accent) ${deg}deg, var(--surface2) ${deg}deg)`;
+
+  const icon = pct >= 80 ? '🏆' : pct >= 60 ? '📊' : '📝';
+  const title = pct >= 80 ? 'Маш сайн!' : pct >= 60 ? 'Дундаж' : 'Дахин давтаарай';
+  document.getElementById('result-icon').textContent = icon;
+  document.getElementById('result-title').textContent = title;
+}
+
+function reviewQuiz() {
+  reviewMode = true;
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  document.getElementById('timer-wrap').style.display = 'none';
+  document.getElementById('progress-wrap').style.display = 'block';
+  currentIdx = 0;
+
+  // Change check button to just navigate
+  document.getElementById('btn-check').style.display = 'none';
+
+  buildDotNav();
+  renderQuestion();
+}
+
+function restartQuiz() {
+  document.getElementById('result-screen').style.display = 'none';
+  document.getElementById('btn-check').style.display = '';
+  startQuiz();
+}
+</script>
+</body>
+</html>
